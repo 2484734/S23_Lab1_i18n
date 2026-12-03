@@ -8,11 +8,13 @@ namespace ZombieParty.Models
     {
         public int Id { get; set; }
         [DisplayName("Type Name")]
-        [StringLength(25, MinimumLength = 5)]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "{0} has to be filled.")]
+        [StringLength(25, MinimumLength = 5, ErrorMessage = "StringLengthValidation")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "ValidationRequired")]
         public string TypeName { get; set; }
 
-        [Range(2, 5, ErrorMessage = "{0} requires a value between {1} and {2}.")]
+        [Range(2, 5, ErrorMessage = "RangeValidation")]
+        [Display(Name = "Point")]
+        [Range(1, 20, ErrorMessage = "RangeValidation")]
         public int Point { get; set; }
         [ValidateNever]
         public virtual List<Zombie>? Zombies { get; set; }

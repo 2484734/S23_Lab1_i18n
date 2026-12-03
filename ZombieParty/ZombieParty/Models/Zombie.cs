@@ -8,18 +8,22 @@ namespace ZombieParty.Models
     {
         public int Id { get; set; }
 
-        [StringLength(20, MinimumLength = 5)]
+        [StringLength(20, MinimumLength = 5, ErrorMessage = "StringLengthValidation")]
+        [Display(Name = "Zombie Name")]
         public string Name { get; set; }
 
-        [StringLength(255)]
+        [StringLength(255, ErrorMessage = "StringLengthValidation")]
+        [Display(Name = "Zombie Description")]
         public string ShortDesc { get; set; }
 
-        [Range(1, 20, ErrorMessage = "{0} requires a value between {1} and {2}.")]
+        [Range(1, 20, ErrorMessage = "RangeValidation")]
+        [Display(Name = "Point")]
         public int Point { get; set; }
-
+        [Display(Name = "Force")]
         public int Force { get; set; }
 
         [ValidateNever]
+        [Display(Name = "Zombie's Image")]
         public string Image { get; set; }
 
         // FACULTATIF on peut formellement identifier le champ lien
